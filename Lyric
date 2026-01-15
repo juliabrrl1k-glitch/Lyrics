@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyric Song Structure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Lyric Song Structure Tool</h1>
+
+    <div class="section blue" id="intro">
+        <h2>Intro</h2>
+        <textarea placeholder="Type intro lyrics..."></textarea>
+    </div>
+
+    <div class="section green" id="verse1">
+        <h2>Verse 1</h2>
+        <textarea placeholder="Type verse 1 lyrics..."></textarea>
+    </div>
+
+    <div class="section yellow" id="prechorus1">
+        <h2>Pre‑Chorus</h2>
+        <textarea placeholder="Type pre‑chorus lyrics..."></textarea>
+    </div>
+
+    <div class="section red" id="chorus1">
+        <h2>Chorus / Hook</h2>
+        <textarea placeholder="Type chorus lyrics..."></textarea>
+    </div>
+
+    <div class="section green" id="verse2">
+        <h2>Verse 2</h2>
+        <textarea placeholder="Type verse 2 lyrics..."></textarea>
+    </div>
+
+    <div class="section yellow" id="prechorus2">
+        <h2>Pre‑Chorus 2</h2>
+        <textarea placeholder="Type pre‑chorus 2 lyrics..."></textarea>
+    </div>
+
+    <div class="section purple" id="bridge">
+        <h2>Bridge</h2>
+        <textarea placeholder="Type bridge lyrics..."></textarea>
+    </div>
+
+    <div class="section red" id="chorus2">
+        <h2>Chorus / Hook (repeat)</h2>
+        <textarea placeholder="Repeat chorus lyrics..."></textarea>
+    </div>
+
+    <div class="section blue" id="outro">
+        <h2>Outro</h2>
+        <textarea placeholder="Type outro lyrics..."></textarea>
+    </div>
+
+    <button id="exportBtn">Export Lyrics</button>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section {
+    margin: 12px 0;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+textarea {
+    width: 100%;
+    height: 70px;
+    margin-top: 8px;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+/* Colors */
+.blue { background: #a3d2f7; }
+.green { background: #c7f2a3; }
+.yellow { background: #f7f5a3; }
+.red { background: #f7a3a3; }
+.purple { background: #d3a3f7; }
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 18px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+const exportBtn = document.getElementById("exportBtn");
+
+exportBtn.addEventListener("click", () => {
+    const sections = document.querySelectorAll("textarea");
+    let output = "=== Your Song Lyrics ===\n\n";
+
+    sections.forEach(textarea => {
+        const title = textarea.parentElement.querySelector("h2").textContent;
+        output += `${title}:\n${textarea.value.trim()}\n\n`;
+    });
+
+    // Download as text file
+    const blob = new Blob([output], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "song_lyrics.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+});
